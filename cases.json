@@ -1,0 +1,285 @@
+{
+  "search": {
+    "args": {
+      "query": "Python asyncio",
+      "search_depth": "advanced",
+      "max_results": 2,
+      "idempotency_key": "example-1",
+      "options_json": "{\"formats\": [\"markdown\"]}"
+    },
+    "path": "/v1/search",
+    "method": "POST",
+    "params": {
+      "query": "Python asyncio",
+      "search_depth": "advanced",
+      "max_results": 2,
+      "formats": [
+        "markdown"
+      ]
+    }
+  },
+  "extract": {
+    "args": {
+      "url": "https://example.org/",
+      "snapshot_as_of": "2026-01-01",
+      "idempotency_key": "example-1",
+      "options_json": "{\"formats\": [\"markdown\"]}"
+    },
+    "path": "/v1/extract",
+    "method": "POST",
+    "params": {
+      "url": "https://example.org/",
+      "formats": [
+        "markdown"
+      ],
+      "snapshotAsOf": "2026-01-01"
+    }
+  },
+  "map": {
+    "args": {
+      "url": "https://example.org/",
+      "idempotency_key": "example-1",
+      "options_json": "{\"formats\": [\"markdown\"]}"
+    },
+    "path": "/v1/map",
+    "method": "POST",
+    "params": {
+      "url": "https://example.org/",
+      "formats": [
+        "markdown"
+      ]
+    }
+  },
+  "crawl": {
+    "args": {
+      "url": "https://example.org/",
+      "max_pages": 2,
+      "idempotency_key": "example-1",
+      "options_json": "{\"formats\": [\"markdown\"]}"
+    },
+    "path": "/v1/crawl",
+    "method": "POST",
+    "params": {
+      "url": "https://example.org/",
+      "max_pages": 2,
+      "formats": [
+        "markdown"
+      ]
+    }
+  },
+  "research": {
+    "args": {
+      "query": "Python asyncio",
+      "mode": "mini",
+      "idempotency_key": "example-1",
+      "options_json": "{\"formats\": [\"markdown\"]}"
+    },
+    "path": "/v1/research",
+    "method": "POST",
+    "params": {
+      "query": "Python asyncio",
+      "mode": "mini",
+      "formats": [
+        "markdown"
+      ]
+    }
+  },
+  "batch_extract": {
+    "args": {
+      "urls": [
+        "https://example.org/"
+      ],
+      "idempotency_key": "example-1",
+      "options_json": "{\"formats\": [\"markdown\"]}"
+    },
+    "path": "/v1/batch-extract",
+    "method": "POST",
+    "params": {
+      "urls": [
+        "https://example.org/"
+      ],
+      "formats": [
+        "markdown"
+      ]
+    }
+  },
+  "jobs": {
+    "args": {
+      "limit": 2,
+      "cursor": "23",
+      "job_type": "crawl",
+      "status": "succeeded"
+    },
+    "path": "/v1/jobs",
+    "method": "GET",
+    "params": {
+      "limit": 2,
+      "cursor": "23",
+      "status": "succeeded",
+      "type": "crawl"
+    }
+  },
+  "job": {
+    "args": {
+      "job_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "path": "/v1/jobs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "method": "GET",
+    "params": {}
+  },
+  "cancel_job": {
+    "args": {
+      "job_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "confirm": true
+    },
+    "path": "/v1/jobs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/cancel",
+    "method": "POST",
+    "params": {}
+  },
+  "register_webhook": {
+    "args": {
+      "job_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "confirm": true,
+      "idempotency_key": "example-1"
+    },
+    "path": "/v1/jobs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/webhook",
+    "method": "POST",
+    "params": {
+      "url": "https://example.org/notify",
+      "secret": "ssssssssssssssssssssssssssssssss"
+    }
+  },
+  "webhook_status": {
+    "args": {
+      "job_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "path": "/v1/jobs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/webhook",
+    "method": "GET",
+    "params": {}
+  },
+  "auth_status": {
+    "args": {},
+    "path": "/v1/auth/status",
+    "method": "GET",
+    "params": {}
+  },
+  "usage": {
+    "args": {},
+    "path": "/v1/usage",
+    "method": "GET",
+    "params": {}
+  },
+  "logs": {
+    "args": {
+      "limit": 2,
+      "cursor": "23",
+      "operation": "extract",
+      "status_code": 200
+    },
+    "path": "/v1/logs",
+    "method": "GET",
+    "params": {
+      "limit": 2,
+      "cursor": "23",
+      "operation": "extract",
+      "status_code": 200
+    }
+  },
+  "create_monitor": {
+    "args": {
+      "url": "https://example.org/",
+      "confirm": true,
+      "interval_seconds": 3600,
+      "max_pages": 2,
+      "send_alerts": true
+    },
+    "path": "/v1/monitors",
+    "method": "POST",
+    "params": {
+      "url": "https://example.org/",
+      "interval_seconds": 3600,
+      "max_pages": 2,
+      "alerts": {
+        "webhook": {
+          "url": "https://example.org/notify",
+          "secret": "ssssssssssssssssssssssssssssssss"
+        }
+      }
+    }
+  },
+  "monitors": {
+    "args": {},
+    "path": "/v1/monitors",
+    "method": "GET",
+    "params": {}
+  },
+  "get_monitor": {
+    "args": {
+      "monitor_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "path": "/v1/monitors/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "method": "GET",
+    "params": {}
+  },
+  "stop_monitor": {
+    "args": {
+      "monitor_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "confirm": true
+    },
+    "path": "/v1/monitors/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "method": "DELETE",
+    "params": {}
+  },
+  "monitor_history": {
+    "args": {
+      "monitor_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "before": 3
+    },
+    "path": "/v1/monitors/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/history",
+    "method": "GET",
+    "params": {
+      "before": 3
+    }
+  },
+  "contents": {
+    "args": {
+      "ids": [
+        "https://example.org/"
+      ],
+      "snapshot_as_of": "2026-01-01",
+      "text": true,
+      "idempotency_key": "example-1",
+      "options_json": "{\"summary\": true}"
+    },
+    "path": "/v1/contents",
+    "method": "POST",
+    "params": {
+      "ids": [
+        "https://example.org/"
+      ],
+      "text": true,
+      "summary": true,
+      "snapshotAsOf": "2026-01-01"
+    }
+  },
+  "rewind": {
+    "args": {
+      "url": "https://example.org/",
+      "compare_as_of": "2026-02-01",
+      "format": "diff",
+      "snapshot_as_of": "2026-01-01",
+      "idempotency_key": "example-1",
+      "options_json": "{}"
+    },
+    "path": "/v1/rewind",
+    "method": "POST",
+    "params": {
+      "url": "https://example.org/",
+      "snapshotAsOf": "2026-01-01",
+      "compareAsOf": "2026-02-01",
+      "formats": [
+        "diff"
+      ]
+    }
+  }
+}

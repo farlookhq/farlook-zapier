@@ -1,0 +1,681 @@
+{
+  "search": {
+    "path": "/search",
+    "method": "POST",
+    "title": "Search the web",
+    "description": "Find pages across the web.",
+    "scope": "search",
+    "extra": [
+      "formats"
+    ],
+    "write": false,
+    "fields": {
+      "query": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Public search terms or research question."
+      },
+      "search_depth": {
+        "type": "str",
+        "required": false,
+        "default": "basic",
+        "help": "Search depth Choices: basic, advanced.",
+        "choices": [
+          "basic",
+          "advanced"
+        ]
+      },
+      "max_results": {
+        "type": "int",
+        "required": false,
+        "default": 3,
+        "help": "Max results Range: 1–10.",
+        "bounds": [
+          1,
+          10
+        ]
+      },
+      "options_json": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Optional JSON object with these fields only: formats."
+      },
+      "idempotency_key": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Reuse only when retrying an identical request."
+      }
+    }
+  },
+  "extract": {
+    "path": "/extract",
+    "method": "POST",
+    "title": "Extract a page",
+    "description": "Turn a page into readable content.",
+    "scope": "extract",
+    "extra": [
+      "formats",
+      "include_raw_html",
+      "schema",
+      "summary",
+      "highlights"
+    ],
+    "write": false,
+    "fields": {
+      "url": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Public HTTP(S) URL without credentials."
+      },
+      "snapshot_as_of": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "UTC cutoff: YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss.000Z."
+      },
+      "options_json": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Optional JSON object with these fields only: formats, include_raw_html, schema, summary, highlights."
+      },
+      "idempotency_key": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Reuse only when retrying an identical request."
+      }
+    }
+  },
+  "map": {
+    "path": "/map",
+    "method": "POST",
+    "title": "Map a website",
+    "description": "Discover page and sitemap URLs. Returns a job ID. Check the job later; requests reserve credits.",
+    "scope": "map",
+    "extra": [
+      "formats"
+    ],
+    "write": false,
+    "fields": {
+      "url": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Public HTTP(S) URL without credentials."
+      },
+      "options_json": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Optional JSON object with these fields only: formats."
+      },
+      "idempotency_key": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Reuse only when retrying an identical request."
+      }
+    }
+  },
+  "crawl": {
+    "path": "/crawl",
+    "method": "POST",
+    "title": "Start a crawl",
+    "description": "Read a bounded set of site pages. Returns a job ID. Check the job later; requests reserve credits.",
+    "scope": "crawl",
+    "extra": [
+      "formats",
+      "include_raw_html"
+    ],
+    "write": false,
+    "fields": {
+      "url": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Public HTTP(S) URL without credentials."
+      },
+      "max_pages": {
+        "type": "int",
+        "required": false,
+        "default": 3,
+        "help": "Max pages Range: 1–20.",
+        "bounds": [
+          1,
+          20
+        ]
+      },
+      "options_json": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Optional JSON object with these fields only: formats, include_raw_html."
+      },
+      "idempotency_key": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Reuse only when retrying an identical request."
+      }
+    }
+  },
+  "research": {
+    "path": "/research",
+    "method": "POST",
+    "title": "Start research",
+    "description": "Generate a source-linked report. Returns a job ID. Check the job later; requests reserve credits.",
+    "scope": "research",
+    "extra": [
+      "formats"
+    ],
+    "write": false,
+    "fields": {
+      "query": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Public search terms or research question."
+      },
+      "mode": {
+        "type": "str",
+        "required": false,
+        "default": "mini",
+        "help": "Research reserves credits. Choose mini or pro. Choices: mini, pro.",
+        "choices": [
+          "mini",
+          "pro"
+        ]
+      },
+      "options_json": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Optional JSON object with these fields only: formats."
+      },
+      "idempotency_key": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Reuse only when retrying an identical request."
+      }
+    }
+  },
+  "batch_extract": {
+    "path": "/batch-extract",
+    "method": "POST",
+    "title": "Extract multiple pages",
+    "description": "Extract a list of public pages. Returns a job ID. Check the job later; requests reserve credits.",
+    "scope": "extract",
+    "extra": [
+      "formats",
+      "include_raw_html"
+    ],
+    "write": false,
+    "fields": {
+      "urls": {
+        "type": "list",
+        "required": true,
+        "default": null,
+        "help": "1 to 20 distinct public URLs."
+      },
+      "options_json": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Optional JSON object with these fields only: formats, include_raw_html."
+      },
+      "idempotency_key": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Reuse only when retrying an identical request."
+      }
+    }
+  },
+  "jobs": {
+    "path": "/jobs",
+    "method": "GET",
+    "title": "List jobs",
+    "description": "List background jobs.",
+    "scope": "jobs",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "limit": {
+        "type": "int",
+        "required": false,
+        "default": 10,
+        "help": "Limit Range: 1–100.",
+        "bounds": [
+          1,
+          100
+        ]
+      },
+      "cursor": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Use next_cursor from the preceding page."
+      },
+      "job_type": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Job type Choices: map, crawl, research, batch_extract.",
+        "choices": [
+          "map",
+          "crawl",
+          "research",
+          "batch_extract"
+        ]
+      },
+      "status": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Status Choices: pending, running, succeeded, failed, cancelled.",
+        "choices": [
+          "pending",
+          "running",
+          "succeeded",
+          "failed",
+          "cancelled"
+        ]
+      }
+    }
+  },
+  "job": {
+    "path": "/jobs/{id}",
+    "method": "GET",
+    "title": "Get a job",
+    "description": "Get a job and its result.",
+    "scope": "jobs",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "job_id": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Job ID returned by a previous operation."
+      }
+    }
+  },
+  "cancel_job": {
+    "path": "/jobs/{id}/cancel",
+    "method": "POST",
+    "title": "Cancel a job",
+    "description": "Cancel a job. Only on explicit user request with operator permission.",
+    "scope": "jobs",
+    "extra": [],
+    "write": true,
+    "fields": {
+      "job_id": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Job ID returned by a previous operation."
+      },
+      "confirm": {
+        "type": "bool",
+        "required": true,
+        "default": null,
+        "help": "Explicit confirmation. Stopping a monitor also deletes its history."
+      }
+    }
+  },
+  "register_webhook": {
+    "path": "/jobs/{id}/webhook",
+    "method": "POST",
+    "title": "Register a webhook",
+    "description": "Register a completion webhook. Only on explicit user request with operator permission.",
+    "scope": "jobs",
+    "extra": [],
+    "write": true,
+    "fields": {
+      "job_id": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Job ID returned by a previous operation."
+      },
+      "confirm": {
+        "type": "bool",
+        "required": true,
+        "default": null,
+        "help": "Explicit confirmation. Stopping a monitor also deletes its history."
+      },
+      "idempotency_key": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Reuse only when retrying an identical request."
+      }
+    }
+  },
+  "webhook_status": {
+    "path": "/jobs/{id}/webhook",
+    "method": "GET",
+    "title": "Get webhook status",
+    "description": "Read webhook delivery status.",
+    "scope": "jobs",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "job_id": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Job ID returned by a previous operation."
+      }
+    }
+  },
+  "auth_status": {
+    "path": "/auth/status",
+    "method": "GET",
+    "title": "Check API key",
+    "description": "Check your API key.",
+    "scope": "any",
+    "extra": [],
+    "write": false,
+    "fields": {}
+  },
+  "usage": {
+    "path": "/usage",
+    "method": "GET",
+    "title": "Get usage",
+    "description": "Read your workspace balance.",
+    "scope": "usage",
+    "extra": [],
+    "write": false,
+    "fields": {}
+  },
+  "logs": {
+    "path": "/logs",
+    "method": "GET",
+    "title": "List request logs",
+    "description": "List request logs.",
+    "scope": "logs",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "limit": {
+        "type": "int",
+        "required": false,
+        "default": 10,
+        "help": "Limit Range: 1–100.",
+        "bounds": [
+          1,
+          100
+        ]
+      },
+      "cursor": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Use next_cursor from the preceding page."
+      },
+      "operation": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Operation Choices: search_basic, search_advanced, extract, map, crawl, research, batch_extract, website_to_markdown, ai_readiness, rewind, contents.",
+        "choices": [
+          "search_basic",
+          "search_advanced",
+          "extract",
+          "map",
+          "crawl",
+          "research",
+          "batch_extract",
+          "website_to_markdown",
+          "ai_readiness",
+          "rewind",
+          "contents"
+        ]
+      },
+      "status_code": {
+        "type": "int",
+        "required": false,
+        "default": null,
+        "help": "Status code Range: 100–599.",
+        "bounds": [
+          100,
+          599
+        ]
+      }
+    }
+  },
+  "create_monitor": {
+    "path": "/monitors",
+    "method": "POST",
+    "title": "Create a monitor",
+    "description": "Schedule page or site checks. Only on explicit user request with operator permission. Recurring checks use credits.",
+    "scope": "extract",
+    "extra": [],
+    "write": true,
+    "fields": {
+      "url": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Public HTTP(S) URL without credentials."
+      },
+      "confirm": {
+        "type": "bool",
+        "required": true,
+        "default": null,
+        "help": "Explicit confirmation. Stopping a monitor also deletes its history."
+      },
+      "interval_seconds": {
+        "type": "int",
+        "required": false,
+        "default": 3600,
+        "help": "Recurring interval in seconds. Each successful page check uses credits. Range: 300–86400.",
+        "bounds": [
+          300,
+          86400
+        ]
+      },
+      "max_pages": {
+        "type": "int",
+        "required": false,
+        "default": 1,
+        "help": "Max pages Range: 1–500.",
+        "bounds": [
+          1,
+          500
+        ]
+      },
+      "send_alerts": {
+        "type": "bool",
+        "required": false,
+        "default": false,
+        "help": "Use only the alert destinations configured by the operator."
+      }
+    }
+  },
+  "monitors": {
+    "path": "/monitors",
+    "method": "GET",
+    "title": "List monitors",
+    "description": "List workspace monitors.",
+    "scope": "extract",
+    "extra": [],
+    "write": false,
+    "fields": {}
+  },
+  "get_monitor": {
+    "path": "/monitors/{id}",
+    "method": "GET",
+    "title": "Get a monitor",
+    "description": "Inspect a monitor and its pages.",
+    "scope": "extract",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "monitor_id": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "32-character monitor ID."
+      }
+    }
+  },
+  "stop_monitor": {
+    "path": "/monitors/{id}",
+    "method": "DELETE",
+    "title": "Stop a monitor",
+    "description": "Stop a monitor and delete its history. Only on explicit user request with operator permission.",
+    "scope": "extract",
+    "extra": [],
+    "write": true,
+    "fields": {
+      "monitor_id": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "32-character monitor ID."
+      },
+      "confirm": {
+        "type": "bool",
+        "required": true,
+        "default": null,
+        "help": "Explicit confirmation. Stopping a monitor also deletes its history."
+      }
+    }
+  },
+  "monitor_history": {
+    "path": "/monitors/{id}/history",
+    "method": "GET",
+    "title": "Get monitor history",
+    "description": "Read change history and alert status.",
+    "scope": "extract",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "monitor_id": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "32-character monitor ID."
+      },
+      "before": {
+        "type": "int",
+        "required": false,
+        "default": null,
+        "help": "Positive next_before value from monitor history. Range: 1–9007199254740991.",
+        "bounds": [
+          1,
+          9007199254740991
+        ]
+      }
+    }
+  },
+  "contents": {
+    "path": "/contents",
+    "method": "POST",
+    "title": "Read archived pages",
+    "description": "Read archived pages.",
+    "scope": "extract",
+    "extra": [
+      "summary",
+      "highlights"
+    ],
+    "write": false,
+    "fields": {
+      "ids": {
+        "type": "list",
+        "required": true,
+        "default": null,
+        "help": "1 to 10 public URLs to read from the archive."
+      },
+      "snapshot_as_of": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "UTC cutoff: YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss.000Z."
+      },
+      "text": {
+        "type": "bool",
+        "required": false,
+        "default": true,
+        "help": "Include archived text."
+      },
+      "options_json": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Optional JSON object with these fields only: summary, highlights."
+      },
+      "idempotency_key": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Reuse only when retrying an identical request."
+      }
+    }
+  },
+  "rewind": {
+    "path": "/rewind",
+    "method": "POST",
+    "title": "Rewind a page",
+    "description": "Inspect page history.",
+    "scope": "extract",
+    "extra": [
+      "summary",
+      "highlights"
+    ],
+    "write": false,
+    "fields": {
+      "url": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Public HTTP(S) URL without credentials."
+      },
+      "compare_as_of": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Later UTC cutoff, only for diff."
+      },
+      "format": {
+        "type": "str",
+        "required": false,
+        "default": "timeline",
+        "help": "Choose timeline, markdown, html, markdown_html or diff. Supply both dates for diff.",
+        "choices": [
+          "markdown",
+          "html",
+          "timeline",
+          "diff",
+          "markdown_html"
+        ]
+      },
+      "snapshot_as_of": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "UTC cutoff: YYYY-MM-DD or YYYY-MM-DDTHH:mm:ss.000Z."
+      },
+      "options_json": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Optional JSON object with these fields only: summary, highlights."
+      },
+      "idempotency_key": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Reuse only when retrying an identical request."
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@ async function request(z, bundle, path, body) {
   const response = await z.request({
     url: `https://farlook.dev/v1/${path}`,
     method: body ? "POST" : "GET",
+    redirect: "error",
     headers: {
       Authorization: `Bearer ${bundle.authData.apiKey}`,
       "Content-Type": "application/json",
@@ -13,76 +14,6 @@ async function request(z, bundle, path, body) {
   });
   response.throwForStatus();
   return response.data;
-}
-
-const search = {
-  key: "search",
-  noun: "Search",
-  display: {
-    label: "Search the Web",
-    description: "Finds public sources and returns titles, links and excerpts.",
-  },
-  operation: {
-    inputFields: [
-      { key: "query", label: "Search Query", required: true },
-      { key: "limit", label: "Maximum Results", type: "integer", default: "3" },
-    ],
-    perform: async (z, bundle) => {
-      const query = bundle.inputData.query.trim();
-      const max_results = Number(bundle.inputData.limit ?? 3);
-      if (!query || !Number.isInteger(max_results) || max_results < 1 || max_results > 10) {
-        throw new Error("Enter a query and a limit between 1 and 10.");
-      }
-      const { request_id, results } = await request(z, bundle, "search", { query, max_results });
-      return { id: request_id, results };
-    },
-    sample: {
-      id: "search_example",
-      results: [{ title: "Example Domain", url: "https://example.org/", content: "Example" }],
-    },
-    outputFields: [
-      { key: "id", label: "Request ID" },
-      { key: "results", label: "Results", children: [
-        { key: "title", label: "Title" }, { key: "url", label: "URL" }, { key: "content", label: "Excerpt" },
-      ] },
-    ],
-  },
-};
-
-const extract = {
-  key: "extract",
-  noun: "Page",
-  display: {
-    label: "Extract a Page",
-    description: "Reads a public page and returns its Markdown.",
-  },
-  operation: {
-    inputFields: [{ key: "url", label: "Public Page URL", required: true }],
-    perform: async (z, bundle) => {
-      const url = publicUrl(bundle.inputData.url);
-      const { request_id, data } = await request(z, bundle, "extract", {
-        url, formats: ["markdown"],
-      });
-      if (!data.length) throw new Error("Farlook returned no page.");
-      const [page] = data;
-      return { id: request_id, url: page.url, title: page.title ?? "", markdown: page.content.markdown };
-    },
-    sample: {
-      id: "extract_example", url: "https://example.org/", title: "Example Domain", markdown: "# Example Domain",
-    },
-    outputFields: [
-      { key: "id", label: "Request ID" }, { key: "url", label: "Source URL" },
-      { key: "title", label: "Page Title" }, { key: "markdown", label: "Page Markdown" },
-    ],
-  },
-};
-
-function publicUrl(value) {
-  const url = URL.parse(value);
-  if (!url || !["http:", "https:"].includes(url.protocol) || url.username || url.password) {
-    throw new Error("Use a public HTTP or HTTPS URL without credentials.");
-  }
-  return url.href;
 }
 
 const jobFields = [
@@ -95,8 +26,12 @@ const jobFields = [
 ];
 
 const sampleJob = {
-  id: "job_example", type: "crawl", status: "succeeded",
-  created_at: "2026-09-24T12:00:00Z", updated_at: "2026-09-24T12:01:00Z", credits_charged: 2,
+  id: "job_example",
+  type: "crawl",
+  status: "succeeded",
+  created_at: "2026-09-24T12:00:00Z",
+  updated_at: "2026-09-24T12:01:00Z",
+  credits_charged: 2,
 };
 
 function metadata(job) {
@@ -109,11 +44,14 @@ const completed = {
   display: { label: "Job Completed", description: "Triggers when a background job succeeds." },
   operation: {
     type: "polling",
-    inputFields: [{
-      key: "job_type", label: "Job Type",
-      choices: { crawl: "Crawl", research: "Research", map: "Map", batch_extract: "Batch Extract" },
-      helpText: "Leave blank to watch all successful jobs. Requires jobs permission.",
-    }],
+    inputFields: [
+      {
+        key: "job_type",
+        label: "Job Type",
+        choices: { crawl: "Crawl", research: "Research", map: "Map", batch_extract: "Batch Extract" },
+        helpText: "Leave blank to watch all successful jobs. Requires jobs permission.",
+      },
+    ],
     perform: async (z, bundle) => {
       const params = new URLSearchParams({ status: "succeeded", limit: "100" });
       if (bundle.inputData.job_type) params.set("type", bundle.inputData.job_type);
@@ -125,59 +63,109 @@ const completed = {
   },
 };
 
-const crawl = {
-  key: "crawl",
-  noun: "Crawl",
-  display: { label: "Start Website Crawl", description: "Starts a bounded website crawl and returns its job ID." },
-  operation: {
-    inputFields: [
-      { key: "url", label: "Start URL", required: true },
-      { key: "max_pages", label: "Maximum Pages", type: "integer", required: true, default: "3",
-        helpText: "Choose 1–20 pages. A test starts a real crawl and reserves credits." },
-    ],
-    perform: async (z, bundle) => {
-      const url = publicUrl(bundle.inputData.url);
-      const max_pages = Number(bundle.inputData.max_pages);
-      if (!Number.isInteger(max_pages) || max_pages < 1 || max_pages > 20) {
-        throw new Error("Enter a maximum of 1 to 20 pages.");
-      }
-      const { job } = await request(z, bundle, "crawl", { url, max_pages, formats: ["markdown"] });
-      return metadata(job);
+// Editor-only dropdowns expose identifiers and labels, never job results or alert destinations.
+function dropdown(key, jobs) {
+  const noun = jobs ? "Job" : "Monitor";
+  return {
+    key,
+    noun,
+    display: {
+      hidden: true,
+      label: jobs ? "Recent Jobs" : "Active Monitors",
+      description: `Lists ${noun.toLowerCase()} IDs for the editor.`,
     },
-    sample: { ...sampleJob, status: "pending", credits_charged: 0 },
-    outputFields: jobFields,
-  },
-};
-
-const getJob = {
-  key: "get_job",
-  noun: "Job",
-  display: { label: "Get Job Result", description: "Retrieves a job's status and its result when available." },
-  operation: {
-    inputFields: [{ key: "job_id", label: "Job ID", required: true }],
-    perform: async (z, bundle) => {
-      const id = bundle.inputData.job_id.trim();
-      if (!/^[a-zA-Z0-9_-]+$/.test(id)) throw new Error("Enter the job ID returned by Farlook.");
-      const { job } = await request(z, bundle, `jobs/${id}`);
-      return { ...metadata(job), result_json: job.result == null ? "" : JSON.stringify(job.result) };
+    operation: {
+      type: "polling",
+      perform: async (z, bundle) => {
+        const result = await request(z, bundle, jobs ? "jobs?limit=100" : "monitors");
+        return (jobs ? result.jobs : result.monitors).map((row) => ({
+          id: row.id,
+          label: `${jobs ? row.type : row.url} (${row.status}) · ${row.id}`,
+        }));
+      },
+      sample: {
+        id: jobs ? "job_example" : "b".repeat(32),
+        label: jobs ? "crawl (pending)" : "https://example.org/ (pending)",
+      },
+      outputFields: [
+        { key: "id", label: `${noun} ID` },
+        { key: "label", label: "Label" },
+      ],
     },
-    sample: { ...sampleJob, result_json: '{"pages":[]}' },
-    outputFields: [...jobFields, { key: "result_json", label: "Job Result (JSON)" }],
-  },
-};
+  };
+}
 
 module.exports = {
-  version, platformVersion,
+  version,
+  platformVersion,
+  flags: { cleanInputData: false },
   authentication: {
     type: "custom",
-    fields: [{ key: "apiKey", label: "Farlook API Key", type: "password", required: true }],
+    fields: [
+      {
+        key: "apiKey",
+        label: "Farlook API Key",
+        type: "password",
+        required: true,
+        helpText:
+          "Create a [scoped API key](https://farlook.dev/dashboard/keys). Enter the key without Bearer.",
+      },
+      {
+        key: "allowWrites",
+        label: "Allow confirmed changes",
+        type: "boolean",
+        required: false,
+        default: "false",
+        helpText:
+          "Allow confirmed changes to [jobs](https://farlook.dev/docs/jobs) and [monitors](https://farlook.dev/docs/monitors).",
+      },
+      {
+        key: "webhookUrl",
+        label: "Webhook URL",
+        type: "password",
+        required: false,
+        helpText:
+          "Use a public HTTPS endpoint you control for [job callbacks](https://farlook.dev/docs/jobs).",
+      },
+      {
+        key: "webhookSecret",
+        label: "Webhook signing secret",
+        type: "password",
+        required: false,
+        helpText:
+          "Use 32 to 128 random printable characters for [signed callbacks](https://farlook.dev/docs/jobs).",
+      },
+      {
+        key: "email",
+        label: "Verified alert email",
+        type: "string",
+        required: false,
+        helpText:
+          "A verified workspace member can receive [monitor alerts](https://farlook.dev/docs/monitors).",
+      },
+      {
+        key: "slack",
+        label: "Slack webhook URL",
+        type: "password",
+        required: false,
+        helpText:
+          "Use an incoming Slack webhook for [monitor alerts](https://farlook.dev/docs/monitors).",
+      },
+    ],
     test: async (z, bundle) => {
+      if (bundle.authData.webhookUrl || bundle.authData.webhookSecret) {
+        require("./request-builder").callback(bundle.authData);
+      }
       const { authenticated, scopes } = await request(z, bundle, "auth/status");
       if (!authenticated) throw new Error("Check the Farlook API key.");
       return { scopes: scopes.join(", ") };
     },
     connectionLabel: "Permissions: {{bundle.inputData.scopes}}",
   },
-  creates: { search, extract, crawl, get_job: getJob },
-  triggers: { completed },
+  creates: require("./actions"),
+  triggers: {
+    completed,
+    recent_jobs: dropdown("recent_jobs", true),
+    active_monitors: dropdown("active_monitors", false),
+  },
 };

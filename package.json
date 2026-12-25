@@ -2,7 +2,7 @@
   "name": "farlook-zapier",
   "version": "0.1.0",
   "private": true,
-  "description": "Search the web and extract public pages in Zapier.",
+  "description": "Search and archive pages, run research jobs and track web changes in Zapier.",
   "main": "index.js",
   "engines": { "node": ">=22" },
   "scripts": { "test": "node --test" },

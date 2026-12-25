@@ -17,29 +17,77 @@ const mock = (path, data, body) => ({
 test("Zapier accepts the app definition", () => {
   assert.deepEqual(validateApp(compileApp(app)), []);
 });
+test("dropdowns offer scoped IDs without job contents", async () => {
+  for (const [name, path, kind] of [
+    ["recent_jobs", "jobs?limit=100", "jobs"],
+    ["active_monitors", "monitors", "monitors"],
+  ]) {
+    const step = app.triggers[name];
+    assert.equal(step.display.hidden, true);
+    const row = {
+      id: "b".repeat(32),
+      type: "crawl",
+      url: "https://example.org/",
+      status: "pending",
+      result: "private",
+    };
+    const [option] = await step.operation.perform(mock(path, { [kind]: [row] }), bundle({}));
+    assert.equal(option.id, row.id);
+    assert.deepEqual(Object.keys(option), ["id", "label"]);
+    assert.doesNotMatch(option.label, /private/);
+  }
+});
+test("rejects invalid callback credentials before connecting", async () => {
+  await assert.rejects(
+    app.authentication.test({}, { authData: { webhookUrl: "http://example.org/" } }),
+    /HTTPS/,
+  );
+});
 test("auth uses the scope-free status endpoint", async () => {
   const z = mock("auth/status", { authenticated: true, scopes: ["search"] });
   assert.deepEqual(await app.authentication.test(z, bundle()), { scopes: "search" });
 });
 test("search preserves line items", async () => {
   const results = [{ title: "A", url: "https://example.org/", content: "Intro" }];
-  const z = mock("search", { request_id: "1", results }, { query: "news", max_results: 3 });
-  assert.deepEqual(await app.creates.search.operation.perform(z, bundle({ query: " news " })), { id: "1", results });
+  const z = mock(
+    "search",
+    { request_id: "1", results },
+    { query: "news", max_results: 3, search_depth: "basic" },
+  );
+  assert.deepEqual(await app.creates.search.operation.perform(z, bundle({ query: " news " })), {
+    id: "1",
+    results,
+  });
 });
 test("extraction flattens Markdown", async () => {
   const url = "https://example.org/";
   const data = [{ url, title: null, content: { markdown: "# Hello" } }];
   const z = mock("extract", { request_id: "2", data }, { url, formats: ["markdown"] });
   assert.deepEqual(await app.creates.extract.operation.perform(z, bundle({ url })), {
-    id: "2", title: "", url, markdown: "# Hello",
+    id: "2",
+    title: "",
+    url,
+    markdown: "# Hello",
   });
 });
 test("invalid inputs fail before a request", async () => {
-  await assert.rejects(app.creates.search.operation.perform({}, bundle({ query: "a", limit: 12 })), /limit/);
-  await assert.rejects(app.creates.extract.operation.perform({}, bundle({ url: "file:///tmp/a" })), /public/);
+  await assert.rejects(
+    app.creates.search.operation.perform({}, bundle({ query: "a", limit: 12 })),
+    /limit/,
+  );
+  await assert.rejects(
+    app.creates.extract.operation.perform({}, bundle({ url: "file:///tmp/a" })),
+    /public/,
+  );
 });
 test("HTTP errors reach the caller", async () => {
-  const z = { request: async () => ({ throwForStatus() { throw new Error("429"); } }) };
+  const z = {
+    request: async () => ({
+      throwForStatus() {
+        throw new Error("429");
+      },
+    }),
+  };
   await assert.rejects(app.creates.search.operation.perform(z, bundle({ query: "news" })), /429/);
 });
 
@@ -50,13 +98,20 @@ test("trigger sorts completed jobs by update time and returns metadata only", as
   ];
   const z = mock("jobs?status=succeeded&limit=100&type=crawl", { jobs });
   const items = await app.triggers.completed.operation.perform(z, bundle({ job_type: "crawl" }));
-  assert.deepEqual(items.map(j => j.id), ["job_a", "job_b"]);
+  assert.deepEqual(
+    items.map((j) => j.id),
+    ["job_a", "job_b"],
+  );
   assert.equal("result" in items[1], false);
 });
 
 test("crawl uses explicit bounds", async () => {
   const url = "https://example.org/";
-  const z = mock("crawl", { job: app.creates.crawl.operation.sample }, { url, max_pages: 2, formats: ["markdown"] });
+  const z = mock(
+    "crawl",
+    { job: app.creates.crawl.operation.sample },
+    { url, max_pages: 2, formats: ["markdown"] },
+  );
   const start = app.creates.crawl.operation.perform;
   assert.equal((await start(z, bundle({ url, max_pages: "2" }))).id, "job_example");
   await assert.rejects(start({}, bundle({ url, max_pages: 21 })), /maximum/);

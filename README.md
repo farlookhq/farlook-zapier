@@ -5,32 +5,29 @@
 <p align="center">Start a crawl in one Zap and use the completed job in another.</p>
 
 <p align="center">
-  <strong>Zapier Platform CLI</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#zap-steps">Zap steps</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>Zapier Platform CLI</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#zap-steps">Zap steps</a> &nbsp;·&nbsp; <a href="API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
 
-Build the CLI app from this checkout with Node.js 22.1+ and Zapier Platform CLI 19.4.0:
+[Download source.zip](https://github.com/farlookhq/farlook-zapier/releases/download/v0.1.0/source.zip)
 
-```bash
-npm ci
-npm test
-zapier-platform validate --without-style
-zapier-platform build
-```
-
-The build produces local ZIP files. To run these steps in Classic Zaps,
-you need access to a private Zapier app with this version installed.
-Save a [scoped key](https://farlook.dev/dashboard/keys) in the connection.
-Authentication checks `/v1/auth/status`.
+In a Classic Zap, select the private Farlook app and connect a
+[scoped key](https://farlook.dev/dashboard/keys). Authentication checks
+`/v1/auth/status` without spending credits. This requires a private version
+installed in your account. For a single request without app access, use
+the Webhooks by Zapier example below.
 
 ## Try it
 
 1. Create a Zap with **Job Completed**, filter by **Crawl** and map the ID to **Get Job Result**. Turn it on.
 2. In another Zap, run **Start Website Crawl** for `https://example.org/` with **Maximum Pages** set to `1`.
-3. Match the job IDs in Zap history and inspect **Job Result (JSON)**. Each live crawl reserves credits.
+3. Match the job IDs in Zap history and inspect **Result JSON**. Each live crawl reserves credits.
 
 ## Zap steps
+
+Farlook includes [21 actions](API.md) and the **Job Completed** polling
+trigger. These are the steps used most often in a crawl workflow.
 
 | Step | Permission | Output |
 | --- | --- | --- |
@@ -68,8 +65,25 @@ In a private Classic Zap, add Webhooks by Zapier > Custom Request. Set Method to
 
 Paste this body into Data and test the action. Inspect results for the titles and URLs. Use Looping by Zapier to pair these fields and create one row per source. Skip the loop if the search finds no matches.
 
-Use `python3 -m unittest` to check the example body locally. Live requests consume credits.
+Live requests consume credits.
 [API reference](https://farlook.dev/docs/search)
+
+<details>
+<summary><strong>Developer setup and tests</strong></summary>
+
+Build the CLI app from this checkout with Node.js 22.1+ and Zapier Platform CLI 19.4.0:
+
+```bash
+npm ci
+npm test
+zapier-platform validate --without-style
+zapier-platform build
+```
+
+
+The build produces local ZIP files. A local build does not install an app into Zapier.
+
+</details>
 
 <details>
 <summary><strong>Troubleshooting and privacy</strong></summary>

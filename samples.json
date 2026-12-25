@@ -1,0 +1,239 @@
+{
+  "search": {
+    "request_id": "example_request",
+    "results": [
+      {
+        "title": "PostgreSQL documentation",
+        "url": "https://www.postgresql.org/docs/",
+        "content": "Documentation for PostgreSQL.",
+        "engine": "example",
+        "score": 1
+      }
+    ],
+    "content": {
+      "markdown": "# PostgreSQL documentation\\n\\n..."
+    },
+    "usage": {
+      "credits": 2
+    }
+  },
+  "extract": {
+    "request_id": "example_request",
+    "data": [
+      {
+        "url": "https://www.postgresql.org/about/",
+        "title": "About PostgreSQL",
+        "description": null,
+        "links": {
+          "internal": [],
+          "external": []
+        },
+        "content": {
+          "markdown": "# About PostgreSQL",
+          "text": "About PostgreSQL"
+        }
+      }
+    ],
+    "usage": {
+      "credits": 1
+    }
+  },
+  "map": {
+    "job": {
+      "id": "job_example",
+      "type": "map",
+      "status": "pending",
+      "credits_reserved": 1,
+      "credits_charged": 0,
+      "created_at": "2026-09-24T12:00:00+00:00",
+      "updated_at": "2026-09-24T12:00:00+00:00"
+    }
+  },
+  "crawl": {
+    "job": {
+      "id": "job_example",
+      "type": "crawl",
+      "status": "pending",
+      "credits_reserved": 3,
+      "credits_charged": 0,
+      "created_at": "2026-09-24T12:00:00+00:00",
+      "updated_at": "2026-09-24T12:00:00+00:00"
+    }
+  },
+  "research": {
+    "job": {
+      "id": "job_example",
+      "type": "research",
+      "status": "pending",
+      "credits_reserved": 110,
+      "credits_charged": 0,
+      "created_at": "2026-09-24T12:00:00+00:00",
+      "updated_at": "2026-09-24T12:00:00+00:00"
+    }
+  },
+  "batch_extract": {
+    "job": {
+      "id": "job_example",
+      "type": "batch_extract",
+      "status": "pending",
+      "credits_reserved": 2,
+      "credits_charged": 0,
+      "created_at": "2026-09-24T12:00:00+00:00",
+      "updated_at": "2026-09-24T12:00:00+00:00"
+    }
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": "job_example",
+        "type": "crawl",
+        "status": "pending",
+        "credits_reserved": 3,
+        "credits_charged": 0,
+        "created_at": "2026-09-24T12:00:00+00:00",
+        "updated_at": "2026-09-24T12:00:00+00:00"
+      }
+    ],
+    "next_cursor": null
+  },
+  "job": {
+    "job": {
+      "id": "job_example",
+      "type": "crawl",
+      "status": "pending",
+      "credits_reserved": 3,
+      "credits_charged": 0,
+      "created_at": "2026-09-24T12:00:00+00:00",
+      "updated_at": "2026-09-24T12:00:00+00:00"
+    }
+  },
+  "cancel_job": {
+    "job": {
+      "id": "job_example",
+      "type": "crawl",
+      "status": "cancelled",
+      "credits_reserved": 3,
+      "credits_charged": 0,
+      "created_at": "2026-09-24T12:00:00+00:00",
+      "updated_at": "2026-09-24T12:00:00+00:00"
+    },
+    "cancelled": true
+  },
+  "register_webhook": {
+    "attempts": 0,
+    "delivered_at": null,
+    "failed_at": null,
+    "next_attempt_at": "2026-12-10T12:00:00Z"
+  },
+  "webhook_status": {
+    "attempts": 0,
+    "delivered_at": null,
+    "failed_at": null,
+    "next_attempt_at": "2026-12-10T12:00:00Z"
+  },
+  "auth_status": {
+    "authenticated": true,
+    "scopes": [
+      "search"
+    ],
+    "key_expires_at": null,
+    "credits": null
+  },
+  "usage": {
+    "credits": 1000,
+    "currency": "USD",
+    "usd_balance_cents": 0,
+    "plan": "free",
+    "key_expires_at": null,
+    "key_credit_limit": 500,
+    "key_credits_used": 25
+  },
+  "logs": {
+    "logs": [],
+    "next_cursor": null
+  },
+  "create_monitor": {
+    "monitor": {
+      "id": "0123456789abcdef0123456789abcdef",
+      "url": "https://www.postgresql.org/docs/",
+      "interval_seconds": 3600,
+      "max_pages": 1,
+      "channels": [],
+      "status": "pending",
+      "checked_at": null,
+      "next_check_at": "2026-12-18T12:00:00Z",
+      "failures": 0,
+      "last_change": null
+    }
+  },
+  "monitors": {
+    "monitors": [
+      {
+        "id": "0123456789abcdef0123456789abcdef",
+        "url": "https://www.postgresql.org/docs/",
+        "interval_seconds": 3600,
+        "max_pages": 1,
+        "channels": [],
+        "status": "pending",
+        "checked_at": null,
+        "next_check_at": "2026-12-18T12:00:00Z",
+        "failures": 0,
+        "last_change": null
+      }
+    ]
+  },
+  "get_monitor": {
+    "monitor": {
+      "id": "0123456789abcdef0123456789abcdef",
+      "url": "https://www.postgresql.org/docs/",
+      "interval_seconds": 3600,
+      "max_pages": 1,
+      "channels": [],
+      "status": "pending",
+      "checked_at": null,
+      "next_check_at": "2026-12-18T12:00:00Z",
+      "failures": 0,
+      "last_change": null
+    }
+  },
+  "stop_monitor": {
+    "stopped": "0123456789abcdef0123456789abcdef"
+  },
+  "monitor_history": {
+    "changes": [],
+    "next_before": null
+  },
+  "contents": {
+    "requestId": "example",
+    "usage": {
+      "credits": 1
+    },
+    "results": [
+      {
+        "id": "https://farlook.example/",
+        "url": "https://farlook.example/",
+        "capturedAt": "2024-08-12T12:00:00.000Z"
+      }
+    ],
+    "statuses": [
+      {
+        "id": "https://farlook.example/",
+        "status": "success"
+      }
+    ]
+  },
+  "rewind": {
+    "request_id": "example",
+    "usage": {
+      "credits": 1
+    },
+    "url": "https://farlook.example/",
+    "captured_at": "2024-08-12T12:00:00.000Z",
+    "markdown": "# Search the web.",
+    "diff": "+ updated",
+    "timeline": [
+      "2026-01-01T00:00:00.000Z"
+    ],
+    "html": "<p>Example</p>"
+  }
+}
