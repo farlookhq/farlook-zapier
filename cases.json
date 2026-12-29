@@ -281,5 +281,84 @@
         "diff"
       ]
     }
+  },
+  "data_categories": {
+    "args": {
+      "category": "demo",
+      "limit": 3,
+      "q": "a&b",
+      "cursor": "10"
+    },
+    "method": "GET",
+    "path": "/v1/data/categories",
+    "params": {
+      "category": "demo",
+      "limit": 3,
+      "q": "a&b",
+      "cursor": "10"
+    }
+  },
+  "data_platforms": {
+    "args": {
+      "category": "demo",
+      "limit": 3,
+      "q": "a&b",
+      "cursor": "10"
+    },
+    "method": "GET",
+    "path": "/v1/data/platforms",
+    "params": {
+      "category": "demo",
+      "limit": 3,
+      "q": "a&b",
+      "cursor": "10"
+    }
+  },
+  "data_methods": {
+    "args": {
+      "category": "demo",
+      "limit": 3,
+      "q": "a&b",
+      "cursor": "10"
+    },
+    "method": "GET",
+    "path": "/v1/data/methods",
+    "params": {
+      "category": "demo",
+      "limit": 3,
+      "q": "a&b",
+      "cursor": "10"
+    }
+  },
+  "data_platform": {
+    "args": {
+      "platform": "store"
+    },
+    "method": "GET",
+    "path": "/v1/data/platforms/store",
+    "params": {}
+  },
+  "data_method": {
+    "args": {
+      "platform": "store",
+      "method": "item"
+    },
+    "method": "GET",
+    "path": "/v1/data/methods/store/item",
+    "params": {}
+  },
+  "data_call": {
+    "args": {
+      "platform": "store",
+      "method": "item",
+      "params_json": "{\"sku\":\"001\",\"cursor\":\"a+b=\"}",
+      "idempotency_key": "demo-1"
+    },
+    "method": "POST",
+    "path": "/v1/data/store/item",
+    "params": {
+      "sku": "001",
+      "cursor": "a+b="
+    }
   }
 }

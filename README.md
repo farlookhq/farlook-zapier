@@ -5,12 +5,12 @@
 <p align="center">Start a crawl in one Zap and use the completed job in another.</p>
 
 <p align="center">
-  <strong>Zapier Platform CLI</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#zap-steps">Zap steps</a> &nbsp;·&nbsp; <a href="API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>Zapier Platform CLI</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#zap-steps">Zap steps</a> &nbsp;·&nbsp; <a href="API.md">27 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
 
-[Download source.zip](https://github.com/farlookhq/farlook-zapier/releases/download/v0.1.0/source.zip)
+[Download source.zip](https://github.com/farlookhq/farlook-zapier/releases/download/v0.2.0/source.zip)
 
 In a Classic Zap, select the private Farlook app and connect a
 [scoped key](https://farlook.dev/dashboard/keys). Authentication checks
@@ -26,7 +26,7 @@ the Webhooks by Zapier example below.
 
 ## Zap steps
 
-Farlook includes [21 actions](API.md) and the **Job Completed** polling
+Farlook includes [27 actions](API.md) and the **Job Completed** polling
 trigger. These are the steps used most often in a crawl workflow.
 
 | Step | Permission | Output |

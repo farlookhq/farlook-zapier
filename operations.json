@@ -424,7 +424,7 @@
         "type": "str",
         "required": false,
         "default": null,
-        "help": "Operation Choices: search_basic, search_advanced, extract, map, crawl, research, batch_extract, website_to_markdown, ai_readiness, rewind, contents.",
+        "help": "Operation Choices: search_basic, search_advanced, extract, map, crawl, research, batch_extract, website_to_markdown, ai_readiness, social, data, rewind, contents.",
         "choices": [
           "search_basic",
           "search_advanced",
@@ -435,6 +435,8 @@
           "batch_extract",
           "website_to_markdown",
           "ai_readiness",
+          "social",
+          "data",
           "rewind",
           "contents"
         ]
@@ -675,6 +677,216 @@
         "required": false,
         "default": null,
         "help": "Reuse only when retrying an identical request."
+      }
+    }
+  },
+  "data_categories": {
+    "path": "/data/categories",
+    "method": "GET",
+    "title": "List Data categories",
+    "description": "List Data categories visible to the key for free. Reuse filters when paging.",
+    "scope": "Data method scope",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "category": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Filter by category ID."
+      },
+      "platform": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Filter by platform ID."
+      },
+      "q": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Search the catalog."
+      },
+      "limit": {
+        "type": "int",
+        "required": false,
+        "default": 10,
+        "help": "Page size, 1–100.",
+        "bounds": [
+          1,
+          100
+        ]
+      },
+      "cursor": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Catalog next_cursor with the same filters."
+      }
+    }
+  },
+  "data_platforms": {
+    "path": "/data/platforms",
+    "method": "GET",
+    "title": "List Data platforms",
+    "description": "List Data platforms visible to the key for free. Reuse filters when paging.",
+    "scope": "Data method scope",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "category": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Filter by category ID."
+      },
+      "platform": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Filter by platform ID."
+      },
+      "q": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Search the catalog."
+      },
+      "limit": {
+        "type": "int",
+        "required": false,
+        "default": 10,
+        "help": "Page size, 1–100.",
+        "bounds": [
+          1,
+          100
+        ]
+      },
+      "cursor": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Catalog next_cursor with the same filters."
+      }
+    }
+  },
+  "data_methods": {
+    "path": "/data/methods",
+    "method": "GET",
+    "title": "List Data methods",
+    "description": "List Data methods visible to the key for free. Reuse filters when paging.",
+    "scope": "Data method scope",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "category": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Filter by category ID."
+      },
+      "platform": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Filter by platform ID."
+      },
+      "q": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Search the catalog."
+      },
+      "limit": {
+        "type": "int",
+        "required": false,
+        "default": 10,
+        "help": "Page size, 1–100.",
+        "bounds": [
+          1,
+          100
+        ]
+      },
+      "cursor": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Catalog next_cursor with the same filters."
+      }
+    }
+  },
+  "data_platform": {
+    "path": "/data/platforms/{platform}",
+    "method": "GET",
+    "title": "Get a Data platform",
+    "description": "Inspect a platform and its categories for free.",
+    "scope": "Data method scope",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "platform": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Platform ID from the catalog."
+      }
+    }
+  },
+  "data_method": {
+    "path": "/data/methods/{platform}/{method}",
+    "method": "GET",
+    "title": "Get a Data method",
+    "description": "Check availability, scope, price and input_schema before calling. Free.",
+    "scope": "Data method scope",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "platform": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Platform ID from the catalog."
+      },
+      "method": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Short method name from the catalog."
+      }
+    }
+  },
+  "data_call": {
+    "path": "/data/{platform}/{method}",
+    "method": "POST",
+    "title": "Call a Data method",
+    "description": "Read one available Data page. Check the method first. May spend credits.",
+    "scope": "Data method scope",
+    "extra": [],
+    "write": false,
+    "fields": {
+      "platform": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Platform ID from the catalog."
+      },
+      "method": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "Short method name from the catalog."
+      },
+      "params_json": {
+        "type": "str",
+        "required": true,
+        "default": null,
+        "help": "JSON object matching input_schema. Use {} for no fields. Include cursor for subsequent pages."
+      },
+      "idempotency_key": {
+        "type": "str",
+        "required": false,
+        "default": null,
+        "help": "Reuse only for an identical retry. Use a fresh key per page."
       }
     }
   }

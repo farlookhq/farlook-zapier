@@ -100,7 +100,7 @@ function prepare(name, input, settings = {}) {
     throw new Error("Unknown operation input.");
   let path = operations[name].path;
   const headers = {};
-  const data = {};
+  let data = {};
   for (const [key, f] of Object.entries(fields)) {
     let value = input[key] ?? f.default;
     if (typeof value === "string") value = value.trim();
@@ -118,6 +118,23 @@ function prepare(name, input, settings = {}) {
     if (f.type === "bool" && typeof value !== "boolean") throw new Error(`Expected boolean: ${key}.`);
     if (f.choices && !f.choices.includes(value)) throw new Error(`Invalid ${key}.`);
     switch (key) {
+      case "platform":
+      case "method":
+        if (path.includes(`{${key}}`)) {
+          const pattern = key === "platform" ? /^[a-z][a-z0-9_]{0,39}$/ : /^[a-z][a-z0-9_]{0,79}$/;
+          if (!pattern.test(value)) throw new Error("Invalid Data identifier.");
+          path = path.replace(`{${key}}`, value);
+        } else data[key] = value;
+        break;
+      case "params_json":
+        try {
+          data = JSON.parse(value);
+        } catch {
+          throw new Error("Invalid Data JSON.");
+        }
+        if (!data || typeof data !== "object" || Array.isArray(data))
+          throw new Error("Data input must be an object.");
+        break;
       case "confirm":
         break;
       case "job_id":
@@ -205,7 +222,7 @@ function prepare(name, input, settings = {}) {
     url: `https://farlook.dev/v1${path}${query}`,
     method,
     headers,
-    body: method === "POST" && Object.keys(data).length ? JSON.stringify(data) : undefined,
+    body: method === "POST" && (name === "data_call" || Object.keys(data).length) ? JSON.stringify(data) : undefined,
   };
 }
 module.exports = { operations, prepare, callback };

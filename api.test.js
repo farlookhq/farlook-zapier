@@ -43,6 +43,8 @@ test("rejects unsafe request inputs before using a key", () => {
     ["crawl", { url, max_pages: 21 }],
     ["jobs", { cursor: "0" }],
     ["job", { job_id: "../usage" }],
+    ["data_method", { platform: "store", method: "../usage" }],
+    ["data_call", { platform: "store", method: "product", params_json: "[]" }],
     ["logs", { limit: 101 }],
     ["get_monitor", { monitor_id: "invalid" }],
     ["batch_extract", { urls: [url, url] }],
@@ -54,7 +56,7 @@ test("rejects unsafe request inputs before using a key", () => {
     assert.throws(() => prepare(k, args, auth));
 });
 test("each action dispatches its documented method and arguments", async () => {
-  assert.equal(Object.keys(app.creates).length, 21);
+  assert.equal(Object.keys(app.creates).length, 27);
   let count = 0;
   for (const [name, c] of Object.entries(cases)) {
     const step = app.creates[name === "job" ? "get_job" : name];
@@ -74,7 +76,7 @@ test("each action dispatches its documented method and arguments", async () => {
     const value = await step.operation.perform(z, { authData: auth, inputData });
     assert.deepEqual(value, step.operation.sample);
   }
-  assert.equal(count, 21);
+  assert.equal(count, 27);
 });
 
 test("combined archive formats and bounded highlights", () => {

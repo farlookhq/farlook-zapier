@@ -63,6 +63,42 @@ const completed = {
   },
 };
 
+function catalog(kind) {
+  return {
+    key: `catalog_${kind}`,
+    noun: "Data",
+    display: { hidden: true, label: `Data ${kind}`, description: `Lists Data ${kind} for the editor.` },
+    operation: {
+      type: "polling",
+      perform: async (z, bundle) => {
+        const query = new URLSearchParams({ limit: "100" });
+        if (kind === "methods") {
+          if (!bundle.inputData.platform) return [];
+          query.set("platform", bundle.inputData.platform);
+        }
+        if (kind === "platforms" && bundle.inputData.category)
+          query.set("category", bundle.inputData.category);
+        const result = [];
+        const seen = new Set();
+        for (;;) {
+          const { data, pagination } = await request(z, bundle, `data/${kind}?${query}`);
+          for (const row of data) {
+            result.push(kind === "methods"
+              ? { id: row.method, label: `${row.method} (${row.available ? row.price.credits + " credits" : row.status})` }
+              : { id: row.id, label: row.name });
+          }
+          if (!pagination.has_more) return result;
+          const next = pagination.next_cursor;
+          if (!next || seen.has(next)) throw new Error("Invalid catalog cursor.");
+          seen.add(next);
+          query.set("cursor", next);
+        }
+      },
+      sample: { id: "example", label: "Example" },
+    },
+  };
+}
+
 // Editor-only dropdowns expose identifiers and labels, never job results or alert destinations.
 function dropdown(key, jobs) {
   const noun = jobs ? "Job" : "Monitor";
@@ -164,6 +200,9 @@ module.exports = {
   },
   creates: require("./actions"),
   triggers: {
+    catalog_categories: catalog("categories"),
+    catalog_platforms: catalog("platforms"),
+    catalog_methods: catalog("methods"),
     completed,
     recent_jobs: dropdown("recent_jobs", true),
     active_monitors: dropdown("active_monitors", false),

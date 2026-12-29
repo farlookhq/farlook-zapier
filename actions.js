@@ -24,6 +24,18 @@ function fields(name, def) {
     if (f.type === "list") input.helpText += " Enter one URL per line.";
     if (key === "job_id") input.dynamic = "recent_jobs.id.label";
     if (key === "monitor_id") input.dynamic = "active_monitors.id.label";
+    if (name.startsWith("data_")) {
+      if (key === "category") {
+        input.dynamic = "catalog_categories.id.label";
+        input.altersDynamicFields = true;
+      }
+      if (key === "platform") {
+        input.dynamic = "catalog_platforms.id.label";
+        input.altersDynamicFields = true;
+      }
+      if (key === "method") input.dynamic = "catalog_methods.id.label";
+      if (key === "params_json") input.type = "text";
+    }
     if (f.default != null) input.default = String(f.default);
     if (f.choices) input.choices = Object.fromEntries(f.choices.map((v) => [v, title(v)]));
     return input;

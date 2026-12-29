@@ -17,6 +17,20 @@ const mock = (path, data, body) => ({
 test("Zapier accepts the app definition", () => {
   assert.deepEqual(validateApp(compileApp(app)), []);
 });
+test("catalog dropdowns follow pages and expose only IDs and labels", async () => {
+  const urls = [];
+  const z = { request: async ({url}) => {
+    urls.push(url);
+    return {throwForStatus() {}, data: {
+      data: [{method: "item", available:true, price: {credits:3}, examples:[{}]}],
+      pagination:{has_more:urls.length === 1, next_cursor:"100"},
+    }};
+  }};
+  const items = await app.triggers.catalog_methods.operation.perform(z, bundle({platform:"shop"}));
+  assert.equal(urls[1], "https://farlook.dev/v1/data/methods?limit=100&platform=shop&cursor=100");
+  assert.deepEqual(items[0], {id:"item",label:"item (3 credits)"});
+});
+
 test("dropdowns offer scoped IDs without job contents", async () => {
   for (const [name, path, kind] of [
     ["recent_jobs", "jobs?limit=100", "jobs"],

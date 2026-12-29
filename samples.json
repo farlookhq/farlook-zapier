@@ -235,5 +235,74 @@
       "2026-01-01T00:00:00.000Z"
     ],
     "html": "<p>Example</p>"
+  },
+  "data_categories": {
+    "data": [
+      {
+        "id": "social",
+        "name": "Social"
+      }
+    ],
+    "pagination": {
+      "has_more": false,
+      "next_cursor": null
+    }
+  },
+  "data_platforms": {
+    "data": [
+      {
+        "id": "twitter",
+        "name": "X"
+      }
+    ],
+    "pagination": {
+      "has_more": false,
+      "next_cursor": null
+    }
+  },
+  "data_methods": {
+    "data": [
+      {
+        "id": "twitter.search",
+        "available": true
+      }
+    ],
+    "pagination": {
+      "has_more": false,
+      "next_cursor": null
+    }
+  },
+  "data_platform": {
+    "data": {
+      "id": "twitter",
+      "categories": [
+        "social"
+      ]
+    }
+  },
+  "data_method": {
+    "data": {
+      "id": "twitter.search",
+      "available": true,
+      "scope": "social"
+    }
+  },
+  "data_call": {
+    "request_id": "example",
+    "data": [
+      {
+        "id": "1"
+      }
+    ],
+    "usage": {
+      "credits": 2
+    },
+    "pagination": {
+      "has_more": false,
+      "next_cursor": null
+    },
+    "meta": {
+      "cached": false
+    }
   }
 }
